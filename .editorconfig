@@ -1,0 +1,45 @@
+# Arquivo de configuração de estilo de código para SistemaMedicao
+root = true
+
+[*.cs]
+# --- REGRAS DE LINGUAGEM ---
+
+# Forçar o uso de File-scoped Namespaces (o ponto e vírgula no topo)
+csharp_style_namespace_declarations = file_scoped:error
+
+# Preferir 'var' quando o tipo estiver claro
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+
+# Organizar Usings (colocar System primeiro)
+dotnet_sort_system_usings_first = true
+dotnet_separate_import_directive_groups = true
+
+# --- ESTILO DE CÓDIGO ---
+
+# Recuo de 4 espaços (padrão C#)
+indent_style = space
+indent_size = 4
+
+# Novas linhas (regras de chaves)
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+
+# --- REGRAS DE NOMEAÇÃO ---
+
+# Interfaces devem começar com 'I' (ex: IObraRepository)
+dotnet_naming_rule.interface_should_be_begun_with_i.severity = error
+dotnet_naming_rule.interface_should_be_begun_with_i.symbols = interface_symbols
+dotnet_naming_rule.interface_should_be_begun_with_i.style = begun_with_i_style
+
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_style.begun_with_i_style.required_prefix = I
+
+# Propriedades e Métodos em PascalCase
+dotnet_naming_rule.types_and_members_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.types_and_members_should_be_pascal_case.symbols = types_and_members_symbols
+dotnet_naming_rule.types_and_members_should_be_pascal_case.style = pascal_case_style
+
+dotnet_naming_symbols.types_and_members_symbols.applicable_kinds = property, method, class, struct, enum
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
